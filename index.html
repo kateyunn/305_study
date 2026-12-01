@@ -47,7 +47,6 @@
     <div class="box">
       <div class="row">
         <div id="modeText"></div>
-        <button id="resetBtn" hidden>데모 데이터 모두 지우기</button>
       </div>
     </div>
   </main>
@@ -55,13 +54,11 @@
   <script src="shared/store.js"></script>
   <script>
     const t = document.getElementById('modeText');
-    if (Store.mode === 'demo') {
-      t.innerHTML = '<strong>데모 모드</strong> · 이 브라우저에만 저장돼요. 두 앱을 <b>같은 브라우저의 탭 두 개</b>로 열면 실시간으로 연결되는 걸 볼 수 있어요.';
-      const b = document.getElementById('resetBtn');
-      b.hidden = false;
-      b.onclick = () => { if (confirm('데모로 넣은 원아와 기록을 모두 지울까요?')) { Store.resetAll(); alert('지웠어요. 열려 있는 앱 탭은 새로고침해 주세요.'); } };
+    const cfg = window.FIREBASE_CONFIG || {};
+    if (cfg.apiKey && cfg.projectId) {
+      t.innerHTML = '<strong>Firebase 연결됨</strong> · 프로젝트 <code>' + cfg.projectId + '</code> 에 저장돼요.';
     } else {
-      t.innerHTML = '<strong>Firebase 연결됨</strong> · 프로젝트 <code>' + (window.FIREBASE_CONFIG.projectId) + '</code> 에 저장돼요.';
+      t.innerHTML = '<strong>Firebase 설정 필요</strong> · <code>shared/firebase-config.js</code> 에 <code>firebaseConfig</code> 값을 입력해 주세요.';
     }
   </script>
 </body>

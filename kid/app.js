@@ -72,10 +72,6 @@
     toast('연결하지 못했어요. 인터넷과 Firebase 설정을 확인해 주세요.');
     return;
   }
-  if (Store.mode === 'demo') {
-    $('#loginLabel').textContent = '데모로 시작하기';
-    $('#modeNote').textContent = '지금은 데모 모드예요. 같은 브라우저에서 선생님용 앱을 열면 실시간으로 연결돼요.';
-  }
 
   $('#loginBtn').addEventListener('click', async () => {
     try { await Store.signIn(); }
@@ -351,7 +347,7 @@
     } catch (e) {
       console.error(e);
       busy(false);
-      toast(e.message && e.message.includes('데모') ? e.message : '저장하지 못했어요. 선생님께 알려 주세요.');
+      toast('저장하지 못했어요. 선생님께 알려 주세요.');
       return false;
     }
   }

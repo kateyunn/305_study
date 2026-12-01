@@ -58,14 +58,8 @@
     return;
   }
   const chip = $('#modeChip');
-  if (Store.mode === 'demo') {
-    $('#loginLabel').textContent = '데모 선생님으로 시작하기';
-    $('#modeNote').textContent = '지금은 데모 모드예요 (이 브라우저에만 저장). Firebase를 쓰려면 shared/firebase-config.js를 채워 주세요.';
-    chip.textContent = '데모 모드 · 이 브라우저에 저장';
-  } else {
-    chip.textContent = 'Firebase 연결됨';
-    chip.classList.add('fb');
-  }
+  chip.textContent = 'Firebase 연결됨';
+  chip.classList.add('fb');
 
   $('#loginBtn').addEventListener('click', async () => {
     try { await Store.signIn(); }

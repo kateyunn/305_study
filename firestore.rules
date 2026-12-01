@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null && resource.data.teacherId == request.auth.uid;
+    }
+    function isNewOwner() {
+      return request.auth != null && request.resource.data.teacherId == request.auth.uid;
+    }
+
+    match /children/{id} {
+      allow read, update, delete: if isOwner();
+      allow create: if isNewOwner();
+    }
+    match /records/{id} {
+      allow read, update, delete: if isOwner();
+      allow create: if isNewOwner();
+    }
+    match /record_files/{id} {
+      allow read, delete: if isOwner();
+      allow create: if isNewOwner() && request.resource.data.data.size() < 1000000;
+      allow update: if false;
+    }
+  }
+}

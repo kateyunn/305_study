@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 반 관찰일지</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: 'Pretendard', system-ui, sans-serif; background: #F5F7F8; color: #1F2A2E; display: grid; place-items: center; padding: 32px; }
+    main { width: min(880px, 100%); }
+    h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+    .sub { color: #6B7680; margin: 0 0 28px; }
+    .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    a.app { display: block; text-decoration: none; color: inherit; border-radius: 20px; padding: 28px; border: 1px solid #E4E8EB; background: #fff; transition: transform .15s, box-shadow .15s; }
+    a.app:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    a.kid { background: #FFF4E4; border-color: #FBE3C4; }
+    .icon { font-size: 44px; }
+    .app h2 { margin: 10px 0 4px; font-size: 21px; }
+    .app p { margin: 0; color: #6B7680; font-size: 14.5px; line-height: 1.6; }
+    .tag { display: inline-block; margin-top: 14px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #E4E8EB; }
+    .box { margin-top: 22px; background: #fff; border: 1px solid #E4E8EB; border-radius: 16px; padding: 18px 22px; font-size: 14px; line-height: 1.7; }
+    .box strong { color: #2F7D6D; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    button { font: inherit; border: 1px solid #F0CFCB; color: #C0392B; background: #fff; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    @media (max-width: 640px) { .apps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>우리 반 관찰일지</h1>
+    <p class="sub">앱 두 개가 같은 데이터로 연결돼요. 태블릿에서는 아이용, PC에서는 선생님용을 열어 주세요.</p>
+    <div class="apps">
+      <a class="app kid" href="kid/index.html">
+        <div class="icon">📷🎤</div>
+        <h2>찰칵 톡톡</h2>
+        <p>아이용 · 교실 태블릿 (가로 화면)<br>내 그림을 눌러 사진을 찍고 목소리를 남겨요.</p>
+        <span class="tag">A1 시작 · A2 아이 고르기 · A3 내 화면 · A4 저장 완료</span>
+      </a>
+      <a class="app" href="teacher/index.html">
+        <div class="icon">📋</div>
+        <h2>관찰 노트</h2>
+        <p>선생님용 · PC (넓은 화면)<br>원아를 등록하고, 기록을 실시간으로 모아 보고 메모해요.</p>
+        <span class="tag">T1 로그인 · T2 오늘의 기록 · T3 아이별 기록 · T4 원아 관리</span>
+      </a>
+    </div>
+    <div class="box">
+      <div class="row">
+        <div id="modeText"></div>
+        <button id="resetBtn" hidden>데모 데이터 모두 지우기</button>
+      </div>
+    </div>
+  </main>
+  <script src="shared/firebase-config.js"></script>
+  <script src="shared/store.js"></script>
+  <script>
+    const t = document.getElementById('modeText');
+    if (Store.mode === 'demo') {
+      t.innerHTML = '<strong>데모 모드</strong> · 이 브라우저에만 저장돼요. 두 앱을 <b>같은 브라우저의 탭 두 개</b>로 열면 실시간으로 연결되는 걸 볼 수 있어요.';
+      const b = document.getElementById('resetBtn');
+      b.hidden = false;
+      b.onclick = () => { if (confirm('데모로 넣은 원아와 기록을 모두 지울까요?')) { Store.resetAll(); alert('지웠어요. 열려 있는 앱 탭은 새로고침해 주세요.'); } };
+    } else {
+      t.innerHTML = '<strong>Firebase 연결됨</strong> · 프로젝트 <code>' + (window.FIREBASE_CONFIG.projectId) + '</code> 에 저장돼요.';
+    }
+  </script>
+</body>
+</html>

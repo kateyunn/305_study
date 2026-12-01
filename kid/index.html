@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#FFF4E4">
+  <title>찰칵 톡톡 · 우리 반 관찰일지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 불러오는 중 -->
+  <section class="screen active" id="s-loading">
+    <div class="spinner"></div>
+  </section>
+
+  <!-- A1 시작 (선생님만) -->
+  <section class="screen" id="s-login">
+    <div class="login-card">
+      <div class="login-logo">📷🎤</div>
+      <h1>찰칵 톡톡</h1>
+      <p>선생님이 아침에 한 번 로그인해 주세요.</p>
+      <button class="kbtn login-btn" id="loginBtn"><span class="g-mark">G</span><span id="loginLabel">구글로 로그인</span></button>
+      <p class="mode-note" id="modeNote"></p>
+    </div>
+  </section>
+
+  <!-- A2 아이 고르기 -->
+  <section class="screen" id="s-pick">
+    <button class="lock" id="lockBtn" aria-label="선생님 메뉴 (3초 길게 누르기)">🔒</button>
+    <h2 class="pick-title">👆 내 그림을 눌러요</h2>
+    <div class="pick-grid" id="pickGrid"></div>
+  </section>
+
+  <!-- A3 내 화면 -->
+  <section class="screen" id="s-me">
+    <button class="kbtn home-btn" id="homeBtn" aria-label="처음으로">🏠</button>
+    <div class="me-head">
+      <div class="me-animal" id="meAnimal"></div>
+      <div class="me-name" id="meName"></div>
+    </div>
+    <div class="me-actions">
+      <button class="kbtn big-btn cam" id="camBtn" aria-label="사진 찍기"><span>📷</span><small>사진</small></button>
+      <button class="kbtn big-btn mic" id="micBtn" aria-label="녹음하기"><span>🎤</span><small>말하기</small></button>
+    </div>
+    <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+  </section>
+
+  <!-- A3-1 사진 확인 -->
+  <section class="screen" id="s-photo">
+    <img id="photoPreview" class="photo-preview" alt="방금 찍은 사진">
+    <div class="choice-row">
+      <button class="kbtn round-btn no" id="photoNo" aria-label="다시 찍기">❌</button>
+      <button class="kbtn round-btn yes" id="photoYes" aria-label="저장하기">✅</button>
+    </div>
+  </section>
+
+  <!-- A3-2 녹음 중 / 들어 보기 -->
+  <section class="screen" id="s-rec">
+    <div class="rec-wrap" id="recWrap">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <button class="kbtn rec-btn" id="recBtn" aria-label="녹음 멈추기">🎤</button>
+    </div>
+    <div class="rec-sec"><span id="recSec">0</span>초</div>
+    <div class="choice-row" id="recReview" hidden>
+      <button class="kbtn round-btn no" id="recNo" aria-label="지우기">❌</button>
+      <button class="kbtn round-btn play" id="recPlay" aria-label="들어 보기">▶️</button>
+      <button class="kbtn round-btn yes" id="recYes" aria-label="저장하기">✅</button>
+    </div>
+    <audio id="recAudio" preload="auto"></audio>
+  </section>
+
+  <!-- A4 저장 완료 -->
+  <section class="screen" id="s-done">
+    <div class="star">⭐</div>
+    <div class="sparkle s1">✨</div><div class="sparkle s2">✨</div>
+    <div class="sparkle s3">🌟</div><div class="sparkle s4">✨</div>
+  </section>
+
+  <!-- 저장 중 -->
+  <div class="busy" id="busy" hidden><div class="spinner"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- 선생님 메뉴 (자물쇠 3초) -->
+  <dialog class="t-menu" id="teacherMenu">
+    <h3>선생님 메뉴</h3>
+    <p class="t-user" id="tUser"></p>
+    <label class="t-row"><input type="checkbox" id="soundToggle"> 효과음 · 음성 안내 켜기</label>
+    <div class="t-actions">
+      <button id="logoutBtn" class="t-btn danger">로그아웃</button>
+      <button id="closeMenu" class="t-btn">닫기</button>
+    </div>
+  </dialog>
+
+  <script src="../shared/firebase-config.js"></script>
+  <script src="../shared/animals.js"></script>
+  <script src="../shared/store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
